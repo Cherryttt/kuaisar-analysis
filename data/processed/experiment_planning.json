@@ -1,0 +1,8 @@
+{
+  "eligible_first_session_users": 2635,
+  "clicked_users": 1757,
+  "baseline": 0.6667931688804554,
+  "absolute_mde": 0.02,
+  "n_per_arm_normal_approx": 8584,
+  "status": "NOT_EXECUTED"
+}

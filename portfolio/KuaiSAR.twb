@@ -1,0 +1,282 @@
+<?xml version='1.0' encoding='utf-8'?>
+<workbook version="18.1" original-version="18.1" source-platform="win" locale="zh_CN" source-build="2026.3.1 (20263.26.1026.1204)">
+  <document-format-change-manifest>
+    <SheetIdentifierTracking />
+    <WindowsPersistSimpleIdentifiers />
+  </document-format-change-manifest>
+  <datasources>
+    <datasource name="federated.kuaisardaily" caption="每日聚合" version="18.1" inline="true">
+      <connection class="hyper" dbname="Data/Extracts/daily_metrics.hyper" schema="Extract" tablename="Extract">
+        <relation name="Extract" table="[Extract].[Extract]" type="table">
+          <columns>
+            <column name="event_date" datatype="date" ordinal="0" />
+            <column name="dau" datatype="integer" ordinal="1" />
+            <column name="search_users" datatype="integer" ordinal="2" />
+            <column name="search_clicked_sessions" datatype="integer" ordinal="3" />
+            <column name="search_sessions" datatype="integer" ordinal="4" />
+            <column name="rec_likes" datatype="integer" ordinal="5" />
+            <column name="rec_events" datatype="integer" ordinal="6" />
+          </columns>
+        </relation>
+      </connection>
+      <column name="[event_date]" caption="日期" datatype="date" role="dimension" type="ordinal" />
+      <column name="[dau]" caption="每日活跃用户" datatype="integer" role="measure" type="quantitative" />
+      <column name="[search_users]" caption="使用搜索的活跃用户" datatype="integer" role="measure" type="quantitative" />
+      <column name="[search_clicked_sessions]" caption="有点击的搜索会话" datatype="integer" role="measure" type="quantitative" />
+      <column name="[search_sessions]" caption="搜索会话" datatype="integer" role="measure" type="quantitative" />
+      <column name="[rec_likes]" caption="点赞的推荐曝光" datatype="integer" role="measure" type="quantitative" />
+      <column name="[rec_events]" caption="推荐曝光" datatype="integer" role="measure" type="quantitative" />
+      <column name="[search_penetration]" caption="搜索渗透率" datatype="real" role="measure" type="quantitative" default-format="p0.0%">
+        <calculation class="tableau" formula="IF SUM([dau]) = 0 THEN NULL ELSE SUM([search_users]) / SUM([dau]) END" />
+      </column>
+      <column name="[search_session_ctr]" caption="搜索会话点击率" datatype="real" role="measure" type="quantitative" default-format="p0.0%">
+        <calculation class="tableau" formula="IF SUM([search_sessions]) = 0 THEN NULL ELSE SUM([search_clicked_sessions]) / SUM([search_sessions]) END" />
+      </column>
+      <column name="[rec_like_rate]" caption="推荐点赞率" datatype="real" role="measure" type="quantitative" default-format="p0.0%">
+        <calculation class="tableau" formula="IF SUM([rec_events]) = 0 THEN NULL ELSE SUM([rec_likes]) / SUM([rec_events]) END" />
+      </column>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name="日活跃用户">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold="true">日活跃用户</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource name="federated.kuaisardaily" caption="每日聚合" />
+          </datasources>
+          <datasource-dependencies datasource="federated.kuaisardaily">
+            <column name="[event_date]" caption="日期" datatype="date" role="dimension" type="ordinal" />
+            <column name="[dau]" caption="每日活跃用户" datatype="integer" role="measure" type="quantitative" />
+            <column-instance column="[event_date]" derivation="None" name="[none:event_date:ok]" pivot="key" type="ordinal" />
+            <column-instance column="[dau]" derivation="Sum" name="[sum:dau:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Line" />
+          </pane>
+        </panes>
+        <rows>[federated.kuaisardaily].[sum:dau:qk]</rows>
+        <cols>[federated.kuaisardaily].[none:event_date:ok]</cols>
+      </table>
+      <simple-id uuid="{89257156-6C76-5C07-B9DB-2BF31E88D65E}" />
+    </worksheet>
+    <worksheet name="搜索渗透率">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold="true">搜索渗透率</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource name="federated.kuaisardaily" caption="每日聚合" />
+          </datasources>
+          <datasource-dependencies datasource="federated.kuaisardaily">
+            <column name="[event_date]" caption="日期" datatype="date" role="dimension" type="ordinal" />
+            <column name="[search_penetration]" caption="搜索渗透率" datatype="real" role="measure" type="quantitative" default-format="p0.0%">
+              <calculation class="tableau" formula="IF SUM([dau]) = 0 THEN NULL ELSE SUM([search_users]) / SUM([dau]) END" />
+            </column>
+            <column name="[search_users]" caption="使用搜索的活跃用户" datatype="integer" role="measure" type="quantitative" />
+            <column name="[dau]" caption="每日活跃用户" datatype="integer" role="measure" type="quantitative" />
+            <column-instance column="[event_date]" derivation="None" name="[none:event_date:ok]" pivot="key" type="ordinal" />
+            <column-instance column="[search_penetration]" derivation="User" name="[usr:search_penetration:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="axis">
+            <format attr="text-format" field="[federated.kuaisardaily].[usr:search_penetration:qk]" scope="rows" value="p0.0%" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Line" />
+          </pane>
+        </panes>
+        <rows>[federated.kuaisardaily].[usr:search_penetration:qk]</rows>
+        <cols>[federated.kuaisardaily].[none:event_date:ok]</cols>
+      </table>
+      <simple-id uuid="{2CE9C867-146F-5360-9D17-A0F84B40A5F1}" />
+    </worksheet>
+    <worksheet name="搜索会话点击率">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold="true">搜索会话点击率</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource name="federated.kuaisardaily" caption="每日聚合" />
+          </datasources>
+          <datasource-dependencies datasource="federated.kuaisardaily">
+            <column name="[event_date]" caption="日期" datatype="date" role="dimension" type="ordinal" />
+            <column name="[search_session_ctr]" caption="搜索会话点击率" datatype="real" role="measure" type="quantitative" default-format="p0.0%">
+              <calculation class="tableau" formula="IF SUM([search_sessions]) = 0 THEN NULL ELSE SUM([search_clicked_sessions]) / SUM([search_sessions]) END" />
+            </column>
+            <column name="[search_clicked_sessions]" caption="有点击的搜索会话" datatype="integer" role="measure" type="quantitative" />
+            <column name="[search_sessions]" caption="搜索会话" datatype="integer" role="measure" type="quantitative" />
+            <column-instance column="[event_date]" derivation="None" name="[none:event_date:ok]" pivot="key" type="ordinal" />
+            <column-instance column="[search_session_ctr]" derivation="User" name="[usr:search_session_ctr:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="axis">
+            <format attr="text-format" field="[federated.kuaisardaily].[usr:search_session_ctr:qk]" scope="rows" value="p0.0%" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Line" />
+          </pane>
+        </panes>
+        <rows>[federated.kuaisardaily].[usr:search_session_ctr:qk]</rows>
+        <cols>[federated.kuaisardaily].[none:event_date:ok]</cols>
+      </table>
+      <simple-id uuid="{7273EE7B-1B9B-54B1-BAB5-2CB2B1FD4D22}" />
+    </worksheet>
+    <worksheet name="推荐点赞率">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold="true">推荐点赞率</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource name="federated.kuaisardaily" caption="每日聚合" />
+          </datasources>
+          <datasource-dependencies datasource="federated.kuaisardaily">
+            <column name="[event_date]" caption="日期" datatype="date" role="dimension" type="ordinal" />
+            <column name="[rec_like_rate]" caption="推荐点赞率" datatype="real" role="measure" type="quantitative" default-format="p0.0%">
+              <calculation class="tableau" formula="IF SUM([rec_events]) = 0 THEN NULL ELSE SUM([rec_likes]) / SUM([rec_events]) END" />
+            </column>
+            <column name="[rec_likes]" caption="点赞的推荐曝光" datatype="integer" role="measure" type="quantitative" />
+            <column name="[rec_events]" caption="推荐曝光" datatype="integer" role="measure" type="quantitative" />
+            <column-instance column="[event_date]" derivation="None" name="[none:event_date:ok]" pivot="key" type="ordinal" />
+            <column-instance column="[rec_like_rate]" derivation="User" name="[usr:rec_like_rate:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="axis">
+            <format attr="text-format" field="[federated.kuaisardaily].[usr:rec_like_rate:qk]" scope="rows" value="p0.0%" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Line" />
+          </pane>
+        </panes>
+        <rows>[federated.kuaisardaily].[usr:rec_like_rate:qk]</rows>
+        <cols>[federated.kuaisardaily].[none:event_date:ok]</cols>
+      </table>
+      <simple-id uuid="{C9170936-7D33-5586-9A80-4D7CAEDEDE48}" />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name="搜索与推荐概览">
+      <style />
+      <size maxheight="760" maxwidth="1200" minheight="760" minwidth="1200" sizing-mode="fixed" />
+      <zones>
+        <zone id="1" x="0" y="0" w="100000" h="100000" type-v2="layout-basic">
+          <zone id="2" x="0" y="0" w="100000" h="100000" param="vert" type-v2="layout-flow">
+            <zone id="3" x="0" y="0" w="100000" h="12000" type-v2="text" fixed-size="91" is-fixed="true">
+              <formatted-text>
+                <run bold="true" fontsize="19" fontcolor="#163044">搜索与推荐概览
+</run>
+                <run fontsize="10" fontcolor="#42586A">完整日 2023-05-23 至 2023-05-30｜KuaiSAR 官方预筛选搜索与推荐双服务用户，种子 20261203 抽样 5,000 人｜描述性分析</run>
+              </formatted-text>
+            </zone>
+            <zone id="4" x="0" y="12000" w="100000" h="44000" param="horz" type-v2="layout-flow">
+              <zone id="5" name="日活跃用户" x="0" y="12000" w="50000" h="44000" show-title="true" />
+              <zone id="6" name="搜索渗透率" x="50000" y="12000" w="50000" h="44000" show-title="true" />
+            </zone>
+            <zone id="7" x="0" y="56000" w="100000" h="44000" param="horz" type-v2="layout-flow">
+              <zone id="8" name="搜索会话点击率" x="0" y="56000" w="50000" h="44000" show-title="true" />
+              <zone id="9" name="推荐点赞率" x="50000" y="56000" w="50000" h="44000" show-title="true" />
+            </zone>
+          </zone>
+        </zone>
+      </zones>
+      <simple-id uuid="{9FC5BFF5-D4DA-5C42-88CC-315366CF24D3}" />
+    </dashboard>
+  </dashboards>
+  <windows source-height="30">
+    <window name="搜索与推荐概览" maximized="true" class="dashboard">
+      <viewpoints>
+        <viewpoint name="日活跃用户">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="搜索渗透率">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="搜索会话点击率">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="推荐点赞率">
+          <zoom type="entire-view" />
+        </viewpoint>
+      </viewpoints>
+      <active id="5" />
+      <simple-id uuid="{9FC5BFF5-D4DA-5C42-88CC-315366CF24D3}" />
+    </window>
+    <window name="日活跃用户" class="worksheet">
+      <cards />
+      <viewpoint>
+        <zoom type="entire-view" />
+      </viewpoint>
+      <simple-id uuid="{89257156-6C76-5C07-B9DB-2BF31E88D65E}" />
+    </window>
+    <window name="搜索渗透率" class="worksheet">
+      <cards />
+      <viewpoint>
+        <zoom type="entire-view" />
+      </viewpoint>
+      <simple-id uuid="{2CE9C867-146F-5360-9D17-A0F84B40A5F1}" />
+    </window>
+    <window name="搜索会话点击率" class="worksheet">
+      <cards />
+      <viewpoint>
+        <zoom type="entire-view" />
+      </viewpoint>
+      <simple-id uuid="{7273EE7B-1B9B-54B1-BAB5-2CB2B1FD4D22}" />
+    </window>
+    <window name="推荐点赞率" class="worksheet">
+      <cards />
+      <viewpoint>
+        <zoom type="entire-view" />
+      </viewpoint>
+      <simple-id uuid="{C9170936-7D33-5586-9A80-4D7CAEDEDE48}" />
+    </window>
+  </windows>
+</workbook>

@@ -1,0 +1,9 @@
+data/raw/
+data/private/
+*.zip
+.env*
+__pycache__/
+*.log
+.mysql/
+*.twbr
+~$*

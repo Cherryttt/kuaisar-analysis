@@ -1,0 +1,101 @@
+{
+  "source": "https://zenodo.org/api/records/8181109/files/KuaiSAR.zip/content",
+  "md5": "daea8cbf605db6bd5841740f0e4a12d9",
+  "seed": 20261203,
+  "sample_users_requested": 5000,
+  "tables": {
+    "rec_inter.csv": {
+      "source_rows": 7493101,
+      "sample_rows_before_dedup": 1459136,
+      "columns": [
+        "user_id",
+        "item_id",
+        "duration_ms",
+        "playing_time",
+        "timestamp",
+        "forward",
+        "like",
+        "follow",
+        "search_item_related",
+        "search",
+        "click",
+        "time"
+      ],
+      "missing": {
+        "user_id": 0,
+        "item_id": 0,
+        "duration_ms": 0,
+        "playing_time": 0,
+        "timestamp": 0,
+        "forward": 0,
+        "like": 0,
+        "follow": 0,
+        "search_item_related": 0,
+        "search": 0,
+        "click": 0,
+        "time": 0
+      },
+      "exact_duplicate_rows": 0,
+      "sample_rows": 1459136,
+      "time_min": "2023-05-22 14:50:00",
+      "time_max": "2023-05-31 14:49:34",
+      "unix_time_difference_over_1sec": 0,
+      "invalid_play_rows": 0,
+      "invalid_completion_denominator_rows": 54531,
+      "playing_exceeds_duration_valid": 320300,
+      "same_user_timestamp_rows": 1429739,
+      "user_match_rate": 1.0,
+      "item_match_rate": 1.0
+    },
+    "src_inter.csv": {
+      "source_rows": 3171231,
+      "sample_rows_before_dedup": 640659,
+      "columns": [
+        "keyword",
+        "item_id",
+        "click_cnt",
+        "search_session_id",
+        "item_type",
+        "user_id",
+        "search_session_timestamp",
+        "search_source",
+        "search_session_time"
+      ],
+      "missing": {
+        "keyword": 0,
+        "item_id": 0,
+        "click_cnt": 0,
+        "search_session_id": 0,
+        "item_type": 0,
+        "user_id": 0,
+        "search_session_timestamp": 0,
+        "search_source": 0,
+        "search_session_time": 0
+      },
+      "exact_duplicate_rows": 252,
+      "sample_rows": 640407,
+      "time_min": "2023-05-22 14:50:30",
+      "time_max": "2023-05-31 14:04:10",
+      "unix_time_difference_over_1sec": 0,
+      "session_id_shared_across_users": 0,
+      "sessions_with_conflicting_time": 0,
+      "sessions_with_conflicting_source": 0,
+      "user_match_rate": 1.0,
+      "item_match_rate": 0.9612230971866329
+    },
+    "item_features.csv": {
+      "source_rows": 4157218,
+      "retained_rows": 1180164,
+      "primary_key_duplicates": 0,
+      "missing_category": 0
+    }
+  },
+  "user_feature_source_columns": [
+    "user_id",
+    "onehot_feat1",
+    "onehot_feat2",
+    "search_active_level",
+    "reco_active_level"
+  ],
+  "population_users": 25877
+}
